@@ -1,0 +1,23 @@
+digraph {
+	graph [size="12,12"]
+	node [align=left fontname=monospace fontsize=10 height=0.2 ranksep=0.1 shape=box style=filled]
+	1852008986928 [label="
+ ()" fillcolor=darkolivegreen1]
+	1852009212672 [label=PowBackward0]
+	1852009213008 -> 1852009212672
+	1852009213008 [label=MulBackward0]
+	1852009215504 -> 1852009213008
+	1852009215504 [label=AddBackward0]
+	1852009215648 -> 1852009215504
+	1852008985728 [label="a
+ ()" fillcolor=lightblue]
+	1852008985728 -> 1852009215648
+	1852009215648 [label=AccumulateGrad]
+	1852542988592 -> 1852009215504
+	1852008985328 [label="b
+ ()" fillcolor=lightblue]
+	1852008985328 -> 1852542988592
+	1852542988592 [label=AccumulateGrad]
+	1852009215648 -> 1852009213008
+	1852009212672 -> 1852008986928
+}

@@ -1,0 +1,47 @@
+digraph autograd {
+	nodesep=0.35 rankdir=TB ranksep=0.45
+	n0 [label="AddBackward0
+loss.grad_fn" fillcolor="#eeeeee" shape=box style=filled]
+	n1 [label="PowBackward0
+e.grad_fn" fillcolor="#eeeeee" shape=box style=filled]
+	n2 [label="MulBackward0
+d.grad_fn" fillcolor="#eeeeee" shape=box style=filled]
+	n3 [label="AddBackward0
+c.grad_fn" fillcolor="#eeeeee" shape=box style=filled]
+	n4 [label="AccumulateGrad(a)" fillcolor="#cfe2f3" shape=box style=filled]
+	n5 [label="AccumulateGrad(b)" fillcolor="#cfe2f3" shape=box style=filled]
+	n6 [label="AddBackward0
+s.grad_fn" fillcolor="#eeeeee" shape=box style=filled]
+	n7 [label="AddBackward0
+s01.grad_fn" fillcolor="#eeeeee" shape=box style=filled]
+	n8 [label="SumBackward0
+s0.grad_fn" fillcolor="#eeeeee" shape=box style=filled]
+	n9 [label="SplitBackward0
+p0/p1/p2.grad_fn" fillcolor="#eeeeee" shape=box style=filled]
+	n10 [label="AccumulateGrad(v)" fillcolor="#cfe2f3" shape=box style=filled]
+	n11 [label="MulBackward0
+s1_2.grad_fn" fillcolor="#eeeeee" shape=box style=filled]
+	n12 [label="SumBackward0
+s1.grad_fn" fillcolor="#eeeeee" shape=box style=filled]
+	n13 [label="MulBackward0
+s2_3.grad_fn" fillcolor="#eeeeee" shape=box style=filled]
+	n14 [label="SumBackward0
+s2.grad_fn" fillcolor="#eeeeee" shape=box style=filled]
+	n1 -> n0 [label="in 0"]
+	n6 -> n0 [label="in 0"]
+	n2 -> n1 [label="in 0"]
+	n3 -> n2 [label="in 0"]
+	n4 -> n2 [label="in 0"]
+	n4 -> n3 [label="in 0"]
+	n5 -> n3 [label="in 0"]
+	n7 -> n6 [label="in 0"]
+	n13 -> n6 [label="in 0"]
+	n8 -> n7 [label="in 0"]
+	n11 -> n7 [label="in 0"]
+	n9 -> n8 [label="in 0"]
+	n10 -> n9 [label="in 0"]
+	n12 -> n11 [label="in 0"]
+	n9 -> n12 [label="in 1"]
+	n14 -> n13 [label="in 0"]
+	n9 -> n14 [label="in 2"]
+}
